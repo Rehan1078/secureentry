@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "349484692873",
+    "firebase_url": "https://cartrade-66adb-default-rtdb.firebaseio.com",
+    "project_id": "cartrade-66adb",
+    "storage_bucket": "cartrade-66adb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349484692873:android:c2b5945f626bf8c1e45d58",
+        "android_client_info": {
+          "package_name": "com.example.cartrade"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUOtE2NEu-2-TPIZuzKSS4lH9_i1hR6zU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349484692873:android:fc4a0d0d94588c1ce45d58",
+        "android_client_info": {
+          "package_name": "com.example.firstflutterproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUOtE2NEu-2-TPIZuzKSS4lH9_i1hR6zU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349484692873:android:ddb49ab56005aed0e45d58",
+        "android_client_info": {
+          "package_name": "com.ksoft.secureentry"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUOtE2NEu-2-TPIZuzKSS4lH9_i1hR6zU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
