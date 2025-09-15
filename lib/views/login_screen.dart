@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../auth/auth_service.dart';
+import '../services/role_service.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/loading_widget.dart';
 
@@ -32,6 +33,8 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final authService = Provider.of<AuthService>(context, listen: false);
+    final roleService = Provider.of<RoleService>(context, listen: false);
+    
     final result = await authService.signInWithEmailAndPassword(
       email: _emailController.text,
       password: _passwordController.text,
@@ -44,6 +47,10 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         return;
       }
+      
+      // Initialize user role after successful login
+      await roleService.initializeUserRole();
+      
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const MainScreen()),
       );

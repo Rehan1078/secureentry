@@ -5,7 +5,7 @@ class CustomTextField extends StatefulWidget {
   final String? hint;
   final TextEditingController controller;
   final bool obscureText;
-  final TextInputType keyboardType;
+  final TextInputType? keyboardType;
   final String? Function(String?)? validator;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -21,7 +21,7 @@ class CustomTextField extends StatefulWidget {
     this.hint,
     required this.controller,
     this.obscureText = false,
-    this.keyboardType = TextInputType.text,
+    this.keyboardType,
     this.validator,
     this.prefixIcon,
     this.suffixIcon,
@@ -55,7 +55,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         TextFormField(
           controller: widget.controller,
           obscureText: widget.obscureText ? _isObscured : false,
-          keyboardType: widget.keyboardType,
+          keyboardType: widget.keyboardType ?? TextInputType.text,
           validator: widget.validator,
           enabled: widget.enabled,
           maxLines: widget.maxLines,

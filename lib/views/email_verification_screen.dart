@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../auth/auth_service.dart';
+import '../services/role_service.dart';
 import '../widgets/loading_widget.dart';
 import 'main_screen.dart';
 
@@ -30,11 +31,14 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
 
   void _startPolling() {
     final auth = Provider.of<AuthService>(context, listen: false);
+    final roleService = Provider.of<RoleService>(context, listen: false);
     _pollTimer?.cancel();
     _pollTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
       await auth.reloadUser();
       if (auth.isEmailVerified && mounted) {
         _pollTimer?.cancel();
+        // Initialize user role after email verification
+        await roleService.initializeUserRole();
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (_) => const MainScreen()),
           (route) => false,

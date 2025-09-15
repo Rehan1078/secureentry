@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../auth/auth_service.dart';
+import '../services/role_service.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/loading_widget.dart';
 
@@ -45,12 +46,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
 
     final authService = Provider.of<AuthService>(context, listen: false);
+    final roleService = Provider.of<RoleService>(context, listen: false);
+    
     final result = await authService.signUpWithEmailAndPassword(
       email: _emailController.text,
       password: _passwordController.text,
     );
 
     if (result != null && mounted) {
+      // Initialize user role after successful signup
+      await roleService.initializeUserRole();
+      
       // Show success message and navigate to email verification screen
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

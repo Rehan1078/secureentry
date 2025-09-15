@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
-import 'package:secureentry/views/Api/view/ApiScreen.dart';
 import 'firebase_options.dart';
 import 'auth/auth_service.dart';
+import 'services/role_service.dart';
 import 'theme/app_theme.dart';
+import 'views/splash_screen.dart';
 import 'views/login_screen.dart';
 import 'views/main_screen.dart';
 import 'views/email_verification_screen.dart';
@@ -25,12 +26,13 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthService()),
+        ChangeNotifierProvider(create: (_) => RoleService()),
       ],
       child: MaterialApp(
         title: 'Secure Entry',
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
-        home: const Apiscreen(),
+        home: const SplashScreen(),
       ),
     );
   }
